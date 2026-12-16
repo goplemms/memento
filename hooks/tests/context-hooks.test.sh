@@ -21,6 +21,8 @@ SESSION="$(bash "$ROOT/hooks/tldr-context.sh" session </dev/null)"
 check "session: TL;DR rule" "$SESSION" "TL;DR convention"
 check "session: queue rule" "$SESSION" "Corrections queue" "inject:start"
 check "session: gap rule" "$SESSION" "Mistakes point to a gap"
+check "session: mutation check" "$SESSION" "Mutation check"
+check "session: results summary" "$SESSION" "Results summary" "inject:end"
 check "session: gap rule logs to Kit gaps" "$SESSION" "skip the\napology"
 check "sampled turn: gap rule" "$(printf '{"prompt_id":"abc1"}' | bash "$ROOT/hooks/tldr-context.sh" sample)" "Kit gaps"
 
@@ -33,6 +35,7 @@ grep -q '^## Rigor' "$ROOT/templates/workflow/plan.md" \
 # A prompt_id ending in 0 is sampled; one ending in f is not.
 SAMPLED="$(printf '{"prompt_id":"abc0"}' | bash "$ROOT/hooks/tldr-context.sh" sample)"
 check "sampled turn: queue rule" "$SAMPLED" "Corrections queue"
+check "sampled turn: results summary" "$SAMPLED" "mutation check: removed X"
 for d in 3 f; do
   OUT="$(printf '{"prompt_id":"abc%s"}' "$d" | bash "$ROOT/hooks/tldr-context.sh" sample)"
   [ -z "$OUT" ] && echo "ok   unsampled turn ($d): silent" || { echo "FAIL unsampled turn ($d): $OUT"; FAIL=1; }

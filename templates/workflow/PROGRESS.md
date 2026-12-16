@@ -35,7 +35,8 @@ skill, CLAUDE.md, the plan) and the fix you'd propose, one `- ` item each.
 ## Review ledger
 
 One row per milestone, added once its review is done: what reviewed it, what
-it found, and what was folded in. For a trivial change, add the row anyway
+it found, and what was folded in. Note the mutation check under **Found**
+(`mutation: removed X -> N failed`). For a trivial change, add the row anyway
 with `skipped: <why>` under **Reviewed by**, so a skipped review is visible
 instead of silent.
 

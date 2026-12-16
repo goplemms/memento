@@ -29,6 +29,10 @@ and its user-testable gate can be demonstrated. Scoped, one milestone at a time.
    building them. A test for a defect a review found is never scope creep.
 4. Run the tests. Keep going until they are green. At `production` rigor, also
    test the failure paths (bad input, missing data, a dependency that errors).
+   Then run the **mutation check** (`docs/working-rules.md`): pick 1-2 of the
+   new tests, preferring the most involved, remove or flip the code they
+   cover, confirm they fail, restore it and re-run green. A test that still
+   passes gets fixed before review.
 5. **Review the code and the tests.** Don't skip this step: your own pass
    shares your blind spots, and when these reviews ran in past sessions they
    kept finding real bugs in Claude's own work. On the milestone's diff:
@@ -42,7 +46,8 @@ and its user-testable gate can be demonstrated. Scoped, one milestone at a time.
      the missing test for any wrong version the suite would let through, and
      get back to green.
    - Add the milestone's row to `PROGRESS.md`'s **Review ledger**: what
-     reviewed it, what it found, and what was folded in. For a purely
+     reviewed it, what it found, and what was folded in, including the
+     mutation check (`mutation: removed X -> N failed`). For a purely
      mechanical change (docs, config, a rename with green tests), write
      `skipped: <why>` instead. `hooks/review-gate.sh` stops the commit until
      the row exists.
@@ -55,13 +60,18 @@ and its user-testable gate can be demonstrated. Scoped, one milestone at a time.
 7. Update `PROGRESS.md`: move the milestone `in-progress` → `testable`, record
    the last-green sha and the next step.
 8. Hand back to `memento:orchestrate` for the commit gate. Do not commit here.
-   Open the hand-off with a TL;DR block — ≤5 bullets, ≤10 words each, no jargon,
-   paths, or symbol names: what the milestone now does, what it cost, and what
-   the user should try. See `${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`.
+   End the hand-off with the **results summary** from
+   `${CLAUDE_PLUGIN_ROOT}/docs/working-rules.md` (assumptions, unrequested
+   changes, tests and mutation check, new and changed names, a 50-word
+   summary; under 200 words). Its Summary line replaces the closing TL;DR
+   recap: say what the milestone now does and what the user should try. If a
+   decision is pending, a TL;DR block still leads
+   (`${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`).
 
 ## Outputs
 
-- A milestone whose tests pass and whose gate is demonstrable
+- A milestone whose tests pass, survive a mutation check, and whose gate is demonstrable
+- A results summary closing the hand-off
 - An updated `PROGRESS.md` current block, and a Review ledger row for the milestone
 - (If used) an `agents.md` scoped to the milestone just worked
 

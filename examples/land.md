@@ -2,11 +2,11 @@
 
 ## Context
 
-A feature is done and its merge opens a PR. The instinct is to describe the PR the way the *diff* reads — module names, function names, a file list. But most readers (a teammate, a reviewer, future-you) first need to know **what the change gets them and whose work it eases** — not what files moved. `land` step 1 asks the description to lead with that, tweet-length, above the technical fold.
+A feature is done and its merge opens a PR. The instinct is to describe the PR the way the *diff* reads — module names, function names, a file list. But most readers (a teammate, a reviewer, future-you) first need to know **what the change gets them and whose work it eases** — not what files moved. `land` step 2 asks the description to lead with that, tweet-length, above the technical fold.
 
 ## Prompt
 
-Follow `skills/land/SKILL.md` step 1. Write the PR description so it **leads** with a ≤280-char, plain-language summary of what the change gets the reader and whose work it eases — no jargon, altitude above the file list. Add ~10-word bullets only where they earn it. Put the technical detail (modules, APIs, test counts) below that, under its own heading.
+Follow `skills/land/SKILL.md` step 2. Write the PR description so it **leads** with a ≤280-char, plain-language summary of what the change gets the reader and whose work it eases — no jargon, altitude above the file list. Add ~10-word bullets only where they earn it. Put the technical detail (modules, APIs, test counts) below that, under its own heading.
 
 ## Expected Shape
 

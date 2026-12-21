@@ -15,7 +15,7 @@ A step-by-step reference for which skills and workflows to fire, and when.
 | **Workflow Init** skill | `skills/workflow-init/SKILL.md` | Bootstrapping a repo to use the kit (creates `scratchpad/`, wires `.gitignore`, checks for shadows) |
 | **Workflow Sync** skill | `skills/workflow-sync/SKILL.md` | Detecting and reconciling drift between a repo's vendored skill copies and the canonical kit |
 | **Iterate on Asset** workflow | `skills/iterate-on-asset/SKILL.md` | Improving an existing skill, persona, eval, or example through a draft-try-revise loop |
-| **Challenge** skill | `skills/challenge/SKILL.md` | The default pre-commit gate in the loop — before committing a milestone that changed real behavior, try to break it; also fire on demand before accepting any plan or theory |
+| **Challenge** skill | `skills/challenge/SKILL.md` | On demand (the user asks, or the stakes clearly call for it): try to break a plan, an implementation, or a theory before trusting it |
 | **Codebase Audit** skill | `skills/codebase-audit/SKILL.md` | A class of problem (data-access inconsistency, orphaned rows, staleness vs docs, dead code, reuse) seems to span the codebase, or you're about to refactor and want the real extent first |
 | **Decompose to Issues** skill | `skills/decompose-to-issues/SKILL.md` | A plan needs to become a tracker backlog several sessions can work in parallel, or you've inherited a backlog written before the code existed and need to know which of its claims still hold |
 | **Backlog review brief** | `skills/decompose-to-issues/reviewer-brief.md` | The review gate inside Decompose to Issues — auditing a *set* of issues against the code and against each other before anyone implements |
@@ -30,8 +30,8 @@ A step-by-step reference for which skills and workflows to fire, and when.
 
 | Convention | File | Applies when… |
 |---|---|---|
-| **TL;DR block** | `docs/tldr-convention.md` | Any decision point hands the user something to choose — the commit gate, a red-team readout, an audit's findings, a plan hand-off, a backlog review, or any mid-flow fork. Lead with ≤5 jargon-free bullets of ≤10 words, detail below |
-| **Review gate** | `hooks/review-gate.sh` + `PROGRESS.md` Review ledger | A milestone is `in-progress` or `testable` and something runs `git commit`. The commit is refused until the ledger has a row for that milestone, either the review's result (implement's code-and-tests review, orchestrate's challenge) or `skipped: <why>` |
+| **TL;DR block** | `docs/tldr-convention.md` | Any decision point hands the user something to choose — a merge call, an audit's findings, a plan hand-off, a backlog review, or any mid-flow fork. Lead with ≤5 jargon-free bullets of ≤10 words, detail below |
+| **Review gate** | `hooks/review-gate.sh` + `PROGRESS.md` Review ledger | A milestone is `in-progress` or `testable` and something runs `git commit`. The commit is refused until the ledger has a row for that milestone, either the review's result (implement's code-and-tests review) or `skipped: <why>` |
 
 Unlike everything above, the TL;DR block is not skill-scoped: the plugin's hooks
 (`hooks/hooks.json`) inject it once per session — and again after compaction —
@@ -63,7 +63,7 @@ aren't affected.
 2. **Orchestrate** — runs the full loop internally:
    - Calls **Discussion to Plan** to write `plan.md` with a rigor level, milestones and user-testable gates
    - Calls **Implement** once per milestone until tests are green and the gate is met
-   - Runs **Challenge** as the default commit gate — breaks each behavior-changing milestone before it's committed
+   - Commits each reviewed, green milestone to the branch and keeps a draft PR up to date; merges only on the user's word
    - Calls **Land** at the end for merge, reflection, and any kit improvements
 3. `archive-feature.sh <name>` then `sweep-archive.sh` — clean up the workspace
 
@@ -71,7 +71,7 @@ aren't affected.
 1. **Repo Exploration** — only if you need the lay of the land first
 2. **Codebase Audit** — dispatch a read-only agent per lens; get impact-ranked findings + a systemic root fix, each fix paired with the tripwire that keeps it fixed
 3. **Challenge** — pressure-test the audit's fix-list *before the first edit* (the cheapest place to catch a confidently-wrong fix)
-4. **Orchestrate** — drive the confirmed fixes as a feature, correctness + tripwires first (each milestone still challenged before commit); file the rest as follow-ups
+4. **Orchestrate** — drive the confirmed fixes as a feature, correctness + tripwires first (each milestone still reviewed before commit); file the rest as follow-ups
 
 ### Turning a plan into a backlog several sessions can work
 1. **Repo Exploration** — only if the repo is unfamiliar; the code is the source of truth for every claim an issue will make

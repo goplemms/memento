@@ -1,9 +1,8 @@
 #!/bin/bash
 # Stop a milestone commit that no review has looked at.
 #
-# The kit's review steps (implement's code-and-tests review, orchestrate's
-# commit-gate challenge) used to live only in skill prose, and sessions skipped
-# them, especially late in a long run. A repo rule that a hook enforces ran
+# The kit's review step (implement's code-and-tests review) used to live only
+# in skill prose, and sessions skipped it, especially late in a long run. A repo rule that a hook enforces ran
 # every time. This hook is that enforcement for the kit.
 #
 # Runs as a PreToolUse hook on Bash. When the command is a `git commit` and the
@@ -74,7 +73,7 @@ done <<< "$FILES"
 
 REASON="memento review gate: no review is recorded for the active milestone:$MISSING.
 Before committing, review the milestone (memento:implement's code-and-tests
-review, then memento:orchestrate's commit-gate challenge), and add a row to
+review), and add a row to
 PROGRESS.md's Review ledger: what reviewed it, what it found, what was folded
 in. For a trivial change (docs, config, a rename with green tests), add the row
 with 'skipped: <why>' instead. Then retry the commit."

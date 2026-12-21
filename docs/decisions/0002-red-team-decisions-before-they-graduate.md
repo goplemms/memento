@@ -1,6 +1,6 @@
 # ADR-0002: Red-team decisions before they graduate
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0004
 - **Date:** 2026-07-12 (proposed) · 2026-07-24 (accepted, extended to multi-turn)
 
 ## Context

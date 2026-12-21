@@ -32,7 +32,9 @@ that doesn't need land's reflection ritual.
    a tweet-length (≤280 characters) plain-language summary of what the change
    gets the reader, then short bullets, then the technical detail under its own
    heading (the prose form of `${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`;
-   worked example in `examples/land.md`).
+   worked example in `examples/land.md`). Inside a `memento:orchestrate`
+   feature, steps 1 to 3 need no ask: commit, push, and open or update a
+   **draft** PR as each milestone goes green.
 4. **Watch CI.** Wait for it to finish rather than guessing. When it fails, read
    the log, reproduce locally, fix the root cause, and push. Never skip or
    disable a test to get green, and never retry a real failure as a "flake".

@@ -20,6 +20,15 @@
         ]
       },
       {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/on-you-context.sh"
+          }
+        ]
+      },
+      {
         "matcher": "resume|compact",
         "hooks": [
           {

@@ -63,7 +63,9 @@ the kit's top-level workflow; it composes `memento:discussion-to-plan`,
    review can't quietly drop out late in a long session. Only then commit. Never
    auto-commit; stage by name and pause for approval — and **lead that pause with
    a TL;DR block** (see "Decision-point summaries" below) so the user can decide
-   without reading the whole gate. After a commit that makes a
+   without reading the whole gate. Add the pause to the pinned "On you" list
+   (`${CLAUDE_PLUGIN_ROOT}/bin/on-you.sh add`) and tick it once the user
+   answers, so an unanswered gate outlives its thread. After a commit that makes a
    *major* change (public API, storage layout, data model, config surface, or a
    workflow/convention the docs describe), fire a background doc-refresh agent so
    stale docs don't accrete — see "Doc refresh" below. Don't block the commit on it.

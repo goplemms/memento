@@ -108,6 +108,13 @@ compaction summarizes away exactly the milestone, last green commit and next
 step a long orchestrate run needs. It reads at most the two newest workspaces
 touched in the last 14 days and emits nothing when there are none.
 
+`hooks/ship-reminder.sh` runs on `PostToolUse` after a successful call that
+opens or merges a pull request, and puts `memento:ship`'s must-do steps in
+context at that moment. Sessions kept opening PRs by hand without invoking
+ship (memento #65), so the steps ride on the PR event instead of on a skill
+call. It only adds context and never blocks; a call it doesn't recognise
+costs nothing.
+
 Sampling is load-bearing, not tidiness: injected context is retained per turn
 rather than replaced, so an unsampled per-turn hook costs ~235 tokens every turn
 and accumulates to ~23,500 by turn 100 — worst in the long sessions it is meant

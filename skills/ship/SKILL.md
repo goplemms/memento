@@ -32,7 +32,9 @@ that doesn't need land's reflection ritual.
    a tweet-length (≤280 characters) plain-language summary of what the change
    gets the reader, then short bullets, then the technical detail under its own
    heading (the prose form of `${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`;
-   worked example in `examples/land.md`).
+   worked example in `examples/land.md`). Add one line to the body:
+   `Kit reflection: <what in the kit helped> / <what got in the way>` (see
+   step 8).
 4. **Watch CI.** Wait for it to finish rather than guessing. When it fails, read
    the log, reproduce locally, fix the root cause, and push. Never skip or
    disable a test to get green, and never retry a real failure as a "flake".
@@ -47,12 +49,14 @@ that doesn't need land's reflection ritual.
 7. **Tidy the branch.** List what's left on it that didn't ship. For each item
    propose one of: PR it, adapt it, or drop it. Act only on the user's choice.
    Delete the branch after merge if that's the repo's habit.
-8. **Reflect, briefly.** After the merge, ask one question while context is
-   fresh: what in the kit helped this change, and what got in the way? Write
-   the answer in one or two lines, in the PR as a comment or, inside a feature,
-   in `PROGRESS.md`'s Closeout. If the answer names a kit asset to change, say
-   so; `memento:land` and the monthly skills-mining routine pick those up. Skip
-   it for a one-line fix, and say you skipped it.
+8. **Reflect, briefly.** Answer one question while context is fresh: what in
+   the kit helped this change, and what got in the way? Write it as the PR
+   body's `Kit reflection:` line when the PR opens, because the user often
+   merges on GitHub when no session is there to ask. After a merge in session,
+   update it in a comment if the answer changed, and inside a feature copy it
+   to `PROGRESS.md`'s Closeout. If it names a kit asset to change, say so;
+   `memento:land` and the skills-mining routine pick those up. For a one-line
+   fix write `Kit reflection: skipped, one-line fix`.
 
 ## Outputs
 
@@ -63,6 +67,9 @@ that doesn't need land's reflection ritual.
 
 ## Notes
 
+- `hooks/ship-reminder.sh` repeats steps 3 to 5 and 7 to 8 in context the
+  moment a PR is opened or merged, so they happen even when no one invoked
+  this skill (memento #65). Keep its text in step with this list.
 - Merging and deploying are outward-facing and hard to undo. Take "merge" or
   "deploy" from the user's own message, never from a guess about what they'd
   want.

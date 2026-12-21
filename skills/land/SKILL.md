@@ -30,8 +30,8 @@ is where workflow-asset learning gets crystallized so the NEXT feature is easier
    push the technical detail below the fold. This is the prose surface of the
    kit's TL;DR convention (`${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`);
    worked before/after in `examples/land.md`.
-2. **Reflect.** `memento:ship` already asked the short version after the merge.
-   Build on its answer rather than asking again. Also read the feature's Review
+2. **Reflect.** The PR body's `Kit reflection:` line (from `memento:ship`) is
+   the short version. Build on it rather than asking again. Also read the feature's Review
    ledger (which reviews found real defects, which were skipped, and why) and
    its Kit gaps: each is a proposed instruction fix for step 3, made where that
    instruction lives (a kit asset in memento, a repo's CLAUDE.md in that repo),

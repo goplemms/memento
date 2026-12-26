@@ -25,6 +25,13 @@ corrections on resume and after compaction.
 Project threads start above the repo clones, so outside a repo it reads every
 repo's workspaces in the shared folder.
 
+**Asks that wait on you stay pinned.** A resolved thread drops out of view
+even when its merge or commit card is unanswered. `bin/on-you.sh` keeps those
+asks in one list for the whole project, `/mnt/project-files/memento/on-you.md`,
+and `hooks/on-you-context.sh` shows the open ones to every new session, the
+coordinator's included. Threads add an ask when they hand it over and tick it
+when it is done; `on-you.sh list` prints what is open.
+
 **Decisions go on cards.** Project threads can post a tap-to-choose decision
 card. The injected TL;DR rule tells any session that has one to ask the call
 there, and orchestrate's commit gate, challenge's readout and land's

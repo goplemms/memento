@@ -15,7 +15,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 0
 LIST="$("$ROOT/bin/on-you.sh" list 2>/dev/null)" || LIST=""
 
 RULE="**On you.** When you hand the user something that will outlive this turn
-(a commit gate, a merge, a review, a manual step), add it to the project's
+(a merge, a decision card, a review, a manual step), add it to the project's
 pinned list: \`$ROOT/bin/on-you.sh add \"<ask>\" --from \"<thread
 or feature>\"\`. Tick it with \`on-you.sh done <n>\` once it is done, by anyone.
 Resolving a thread does not clear its asks. When the user asks what is waiting

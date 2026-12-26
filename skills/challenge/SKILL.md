@@ -91,8 +91,8 @@ the intended reader: where would they get lost, disagree, or stop reading?
 - "Looks stronger" is not "is stronger." The more elaborate option can be the more
   fragile one — only running the break-cases tells them apart, not your intuition about
   which looks robust.
-- Cheapest to skip, most expensive to have skipped. The payoff peaks right *before* you
-  commit — challenge it then, not after it has waved something through.
+- Cheapest to skip, most expensive to have skipped. When you do run it, the payoff peaks
+  right *before* the thing is relied on, not after it has waved something through.
 - It takes the shape of the thing under challenge: for a **plan** it's a pre-mortem (walk
   the scenario where it failed and ask why); for an **implementation** it's the breaking
   input / mutation (would it catch a deliberately wrong version?); for a **theory** it's

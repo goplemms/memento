@@ -6,7 +6,7 @@ description: Audit a codebase along one chosen lens — data-access/consistency,
 <!--
 Save as skills/codebase-audit/SKILL.md so the plugin loads it namespaced
 (memento:codebase-audit). Read-only by design: it maps the problem; it does not
-edit. Fixes go back through the normal loop and its commit gate.
+edit. Fixes go back through the normal loop and its review.
 -->
 
 # Codebase Audit
@@ -88,7 +88,7 @@ hit. The deliverable is a triage-ready report, not edits.
 ## Notes
 
 - **Read-only.** The audit maps; it does not edit. Every fix goes through the
-  normal loop — including its commit gate and `memento:challenge`.
+  normal loop — including its reviewer.
 - **Scope the lens narrow enough to be answerable.** "Audit everything" returns
   mush; "where do we read store A but the data lives in store B" returns a
   punch-list.

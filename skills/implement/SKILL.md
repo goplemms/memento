@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Execute a single milestone from plan.md to the point where its tests are green and its user-testable gate can be demonstrated. Scoped to one milestone at a time; hands back to orchestrate for the commit gate. Use when building the active milestone of a kit-driven feature.
+description: Execute a single milestone from plan.md to the point where its tests are green and its user-testable gate can be demonstrated. Scoped to one milestone at a time; hands back to orchestrate, which commits it. Use when building the active milestone of a kit-driven feature.
 when_to_use: Executing one milestone from plan.md; the user asks to build or implement the next planned slice until it's green and demonstrable.
 ---
 
@@ -54,9 +54,9 @@ and its user-testable gate can be demonstrated. Scoped, one milestone at a time.
    invoke the runner) so the user can confirm it.
 7. Update `PROGRESS.md`: move the milestone `in-progress` → `testable`, record
    the last-green sha and the next step.
-8. Hand back to `memento:orchestrate` for the commit gate. Do not commit here.
-   Open the hand-off with a TL;DR block — ≤5 bullets, ≤10 words each, no jargon,
-   paths, or symbol names: what the milestone now does, what it cost, and what
+8. Hand back to `memento:orchestrate`, which commits the milestone to the
+   branch and updates the draft PR. Open the hand-off with a TL;DR block —
+   ≤5 bullets, ≤10 words each, no jargon, paths, or symbol names: what the milestone now does, what it cost, and what
    the user should try. See `${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`.
 
 ## Outputs

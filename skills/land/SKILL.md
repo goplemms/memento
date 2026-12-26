@@ -15,6 +15,7 @@ A short checklist for closing a feature.
    the change gets the reader; technical detail goes below it
    (`examples/land.md`).
 3. **Reflect in one line.** What in the kit helped, and what got in the way?
+   Start from the PR body's `Kit reflection:` line (`memento:ship` step 8).
    Read the Review ledger and Kit gaps too. Each real gap becomes an edit to
    the instruction it names (a kit asset in memento, a repo's CLAUDE.md), or an
    `idea` issue in the repo it belongs to. Leftover work also becomes issues.

@@ -32,6 +32,7 @@ A step-by-step reference for which skills and workflows to fire, and when.
 |---|---|---|
 | **TL;DR block** | `docs/tldr-convention.md` | Any decision point hands the user something to choose — a merge call, an audit's findings, a plan hand-off, a backlog review, or any mid-flow fork. Lead with ≤5 jargon-free bullets of ≤10 words, detail below |
 | **Review gate** | `hooks/review-gate.sh` + `PROGRESS.md` Review ledger | A milestone is `in-progress` or `testable` and something runs `git commit`. The commit is refused until the ledger has a row for that milestone, either the review's result (implement's code-and-tests review) or `skipped: <why>`. The gate fails closed: if the hook itself breaks (missing, crashed, timed out), git commands are refused until it is fixed. A commit behind a wrapper such as `sudo` or `bash -c` skips the gate. Needs Claude Code 2.1.295 or later; on older versions a broken gate lets the commit through, as before |
+| **Ship reminder** | `hooks/ship-reminder.sh` | A PR was just opened or merged (`gh pr create`/`merge` (not `--auto`), `gh api` POST to `pulls` or PUT to `pulls/<n>/merge`, or an MCP PR tool). It puts ship's must-dos in context: plain summary first, a Kit reflection line in the body, watch CI, merge only on the user's word; after a merge, tidy the branch and, inside a feature, run land. Needs python3; it never blocks |
 
 Unlike everything above, the TL;DR block is not skill-scoped: the plugin's hooks
 (`hooks/hooks.json`) inject it once per session — and again after compaction —

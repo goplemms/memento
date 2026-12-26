@@ -32,6 +32,12 @@ and `hooks/on-you-context.sh` shows the open ones to every new session, the
 coordinator's included. Threads add an ask when they hand it over and tick it
 when it is done; `on-you.sh list` prints what is open.
 
+**Ship's steps fire on their own.** Threads open PRs with `gh api` and rarely
+invoke `memento:ship`. `hooks/ship-reminder.sh` notices a PR being opened or
+merged and reminds the session of ship's must-dos: a plain summary first, a
+Kit reflection line in the body, CI watched to the end (or "no CI" said
+plainly), and a merge only on the user's own word.
+
 **Decisions go on cards.** Project threads can post a tap-to-choose decision
 card. The injected TL;DR rule tells any session that has one to ask the call
 there, and orchestrate's goal changes and merge call, challenge's readout and

@@ -16,8 +16,17 @@
 #     "skipped: <why>" row for a trivial change
 # Otherwise it denies the commit with a reason saying what to do.
 #
-# Never fails the session: any parsing problem means "allow" (exit 0, no
-# output).
+# Fails closed. hooks.json runs this only on git commands ("if": "Bash(git *)")
+# and sets "onFailure": "block" (Claude Code 2.1.295+), so if this script can't
+# start, crashes, times out or prints bad JSON, the git command is refused
+# rather than slipping past the gate. Other Bash calls only reach it when
+# Claude Code can't split the command into parts (then it runs every hook).
+# Every exit other than 0 is a block: a deliberate "allow" (not a commit, no
+# workspace, no active milestone) must exit 0 with no output.
+#
+# The "if" filter checks each subcommand, so a commit hidden behind a wrapper
+# (sudo, env, bash -c "...") skips the gate. That trade buys a broken gate
+# that stops only git, not every shell command.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)" || exit 0
@@ -37,10 +46,16 @@ print(d if isinstance(d, str) else "")' "$1" 2>/dev/null
 }
 
 CMD="$(field .tool_input.command)"
+# With neither jq nor python3 to read the input, match on the raw JSON rather
+# than let every commit through.
+if [ -z "$CMD" ] && ! command -v jq >/dev/null 2>&1 && ! command -v python3 >/dev/null 2>&1; then
+  CMD="$(printf '%s' "$INPUT" | tr '"' ' ')"
+fi
 [ -n "$CMD" ] || exit 0
-printf '%s' "$CMD" \
-  | grep -Eq '(^|[;&|(`[:space:]])git([[:space:]]+-[cC][[:space:]]+[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)' \
-  || exit 0
+# A here-string, not a pipe: with pipefail, grep -q quitting early on a long
+# command would kill printf with SIGPIPE and the failure would read as "allow".
+grep -Eq '(^|[;&|(`[:space:]])git([[:space:]]+-[cC][[:space:]]+[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)' \
+  <<< "$CMD" || exit 0
 
 CWD="$(field .cwd)"
 [ -n "$CWD" ] && [ -d "$CWD" ] && cd "$CWD" 2>/dev/null
@@ -53,16 +68,19 @@ FILES="$(find "$WS" -mindepth 2 -maxdepth 2 -name PROGRESS.md \
 
 MISSING=""
 while IFS= read -r f; do
-  grep -q '^## Review ledger' "$f" || continue
-  ID="$(sed -n '/^## Current block/,/^## /p' "$f" \
+  # Drop CRLF endings, or "M1\r" would match no row and let the commit through.
+  DOC="$(<"$f")" || continue
+  DOC="${DOC//$'\r'/}"
+  grep -q '^## Review ledger' <<< "$DOC" || continue
+  ID="$(sed -n '/^## Current block/,/^## /p' <<< "$DOC" \
         | sed -n 's/^- \*\*Milestone:\*\*[[:space:]]*//p' | head -1 \
         | awk '{print $1}')"
   case "$ID" in ''|'<'*) continue ;; esac
-  STATE="$(sed -n '/^## Status/,/^## /p' "$f" \
+  STATE="$(sed -n '/^## Status/,/^## /p' <<< "$DOC" \
            | awk -F'|' -v id="$ID" '{ m=$2; gsub(/^[ \t]+/, "", m); split(m, w, /[ \t]/)
                                     if (w[1] == id) { s=$3; gsub(/[ \t]/, "", s); print s; exit } }')"
   case "$STATE" in in-progress|testable) ;; *) continue ;; esac
-  ROW="$(sed -n '/^## Review ledger/,/^## /p' "$f" \
+  ROW="$(sed -n '/^## Review ledger/,/^## /p' <<< "$DOC" \
          | awk -F'|' -v id="$ID" '{ m=$2; gsub(/^[ \t]+/, "", m); split(m, w, /[ \t]/)
                                   if (w[1] == id) { print; exit } }')"
   [ -n "$ROW" ] && continue

@@ -44,7 +44,9 @@ when a step needs more than this.
 7. **Repeat** until the plan is done. If the session must stop first, write
    the pickup with `memento:handoff-prompt`.
 8. **Merge only on the user's word.** Ask once, on a decision card where the
-   session has one, when the PR is green. Never merge on a card's
+   session has one, when the PR is green. Add the ask to the pinned "On you"
+   list (`${CLAUDE_PLUGIN_ROOT}/bin/on-you.sh add`) and tick it once the user
+   answers, so an unanswered ask outlives its thread. Never merge on a card's
    recommendation alone.
 9. **Land.** `memento:land`: reflect, graduate the record, archive.
 

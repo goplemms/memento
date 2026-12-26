@@ -41,7 +41,9 @@ that doesn't need land's reflection ritual.
    If the failure is also red on the default branch, say so with the evidence
    instead of widening the PR.
 5. **Merge only on the user's word.** "PR and merge" or "merge if green" counts
-   as that word once CI is green. Anything else stops at a green PR and asks.
+   as that word once CI is green. Anything else stops at a green PR and asks;
+   put that ask on the pinned list (`${CLAUDE_PLUGIN_ROOT}/bin/on-you.sh add`)
+   so it stays visible if the thread is resolved, and tick it after the merge.
    Use the repo's merge style (squash, merge commit, or rebase).
 6. **Confirm the deploy** when the repo has one: watch the deploy run and check
    the live result (a URL, a health check, a version string). Report what you

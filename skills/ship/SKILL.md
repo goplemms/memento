@@ -34,14 +34,17 @@ that doesn't need land's reflection ritual.
    heading (the prose form of `${CLAUDE_PLUGIN_ROOT}/docs/tldr-convention.md`;
    worked example in `examples/land.md`). Add one line to the body:
    `Kit reflection: <what in the kit helped> / <what got in the way>` (see
-   step 8).
+   step 8). Inside a `memento:orchestrate` feature, steps 1 to 3 need no ask:
+   commit, push, and open or update a **draft** PR as each milestone goes green.
 4. **Watch CI.** Wait for it to finish rather than guessing. When it fails, read
    the log, reproduce locally, fix the root cause, and push. Never skip or
    disable a test to get green, and never retry a real failure as a "flake".
    If the failure is also red on the default branch, say so with the evidence
    instead of widening the PR.
 5. **Merge only on the user's word.** "PR and merge" or "merge if green" counts
-   as that word once CI is green. Anything else stops at a green PR and asks.
+   as that word once CI is green. Anything else stops at a green PR and asks;
+   put that ask on the pinned list (`${CLAUDE_PLUGIN_ROOT}/bin/on-you.sh add`)
+   so it stays visible if the thread is resolved, and tick it after the merge.
    Use the repo's merge style (squash, merge commit, or rebase).
 6. **Confirm the deploy** when the repo has one: watch the deploy run and check
    the live result (a URL, a health check, a version string). Report what you

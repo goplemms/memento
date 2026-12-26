@@ -137,7 +137,8 @@ case "$EVENT" in
     TEXT="memento ship: a pull request was just merged. Now:
 1. List what is left on the branch that didn't ship, and propose for each: PR it, adapt it, or drop it. Act only on the user's choice.
 2. If the merge changed the answer, update the PR's Kit reflection line (what in the kit helped, what got in the way) in a comment.
-3. Inside a memento feature, and if this merge wasn't already part of memento:land, run land next: graduate the record, fill PROGRESS.md's Closeout, archive the workspace."
+3. If the merge was waiting on the pinned On-you list, tick it there (on-you.sh done <number>).
+4. Inside a memento feature, and if this merge wasn't already part of memento:land, run land next: graduate the record, fill PROGRESS.md's Closeout, archive the workspace."
     ;;
   *)
     exit 0

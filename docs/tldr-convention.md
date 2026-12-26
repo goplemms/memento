@@ -2,8 +2,8 @@
 
 ## Why
 
-Decision points bury the decision. A red-team readout, an audit's findings, a
-commit gate, a backlog review — each arrives as a wall of correct, dense text,
+Decision points bury the decision. An audit's findings, a merge call, a
+backlog review — each arrives as a wall of correct, dense text,
 and the one thing the reader actually has to do (choose) is somewhere inside it.
 The volume is not the problem; the *ordering* is. This convention puts a fixed,
 visually distinct, jargon-free summary where the reader hits it first.
@@ -41,8 +41,8 @@ sessions the convention exists to serve. Floor + 19% sampling costs ~235 per
 session plus ~46/turn amortized, roughly 4,600 tokens over the same 100 turns.
 
 <!-- inject:start -->
-**TL;DR convention.** When a reply hands the user something to DECIDE — a commit
-gate, a red-team readout, an audit's findings, a plan hand-off, a backlog review,
+**TL;DR convention.** When a reply hands the user something to DECIDE — a merge
+call, an audit's findings, a plan hand-off, a backlog review,
 or any other fork where they must choose — open it with this block:
 
 ---
@@ -85,7 +85,7 @@ blockquote, a rule:
 ## Rules
 
 - **≤10 words a bullet, ≤5 bullets.** If it does not fit, the summary is doing
-  the detail's job. (The red-team readout is exempt from the count — see below.)
+  the detail's job.
 - **No jargon, no file paths, no symbol names.** Those live below the fold. The
   detail is never omitted — only moved.
 - **Nothing new.** Every bullet restates something the detail says. The TL;DR is
@@ -101,8 +101,8 @@ At the named decision points:
 
 | Skill | Moment |
 |---|---|
-| `discussion-to-plan` | the red-team readout, and the plan hand-off |
-| `orchestrate` | the commit gate, before asking for approval |
+| `discussion-to-plan` | the plan hand-off |
+| `orchestrate` | a change of goal, and the merge call |
 | `implement` | handing a milestone back at its user-testable gate |
 | `challenge` | what broke and what survived |
 | `codebase-audit` | the findings report, ahead of triage |
@@ -115,26 +115,15 @@ even when it is not a formal gate.
 Do not fire it on ordinary short answers. The block earns its distinctiveness by
 being rare; on every message it is just formatting.
 
-## The one exception: the red-team readout
+## Bullets stay bare and capped
 
-`discussion-to-plan`'s red-team readout departs from the rules above in two ways,
-and only it does:
-
-- **It keeps a grounding line** under each bullet — a `file:line` *or* a named
-  condition, naming the mechanism in a clause. That readout is a verification
-  record, and the grounding is its substance: an ungrounded objection is exactly
-  what the gate exists to catch. Everywhere else, bullets stay bare.
-- **It is not capped at 5 bullets.** Every surviving objection gets a line. The
-  cap exists to stop a summary sprawling into the detail it sits above — but
-  here the bullets *are* the findings, and dropping one to fit defeats the gate.
-  A long readout is a signal about the decision, not a formatting problem.
-
-The distinction generalizes: cap the block when the full detail sits directly
-below it, and never when the block is the only place a finding appears.
+Cap the block at 5 bullets when the full detail sits directly below it. (The
+red-team readout used to be an uncapped exception; the red-team was removed in
+ADR-0004.)
 
 ## The PR surface
 
-`memento:land` step 1 applies the same convention where the surface is prose
+`memento:land` step 2 applies the same convention where the surface is prose
 rather than a chat block: a ≤280-char plain-language lead saying what the change
 gets the reader and whose work it eases, ~10-word bullets only where they earn
 it, and the technical detail below its own heading. Worked before/after in

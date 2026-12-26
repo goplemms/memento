@@ -28,6 +28,8 @@ This mirrors the phone-home rule for skills — same trust boundary, same gate.
 - [0001](0001-adopt-public-plugin-distribution.md) — Adopt public plugin
   distribution for the kit. *(Accepted)*
 - [0002](0002-red-team-decisions-before-they-graduate.md) — Red-team decisions
-  before they graduate. *(Proposed)*
+  before they graduate. *(Superseded by 0004)*
 - [0003](0003-install-in-cloud-via-environment-setup-script.md) — Install
   memento in cloud sessions via the environment setup script. *(Accepted)*
+- [0004](0004-cut-rules-usage-did-not-support.md) — Cut the rules usage didn't
+  support. *(Accepted)*

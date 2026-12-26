@@ -25,6 +25,13 @@ corrections on resume and after compaction.
 Project threads start above the repo clones, so outside a repo it reads every
 repo's workspaces in the shared folder.
 
+**Asks that wait on you stay pinned.** A resolved thread drops out of view
+even when its merge or commit card is unanswered. `bin/on-you.sh` keeps those
+asks in one list for the whole project, `/mnt/project-files/memento/on-you.md`,
+and `hooks/on-you-context.sh` shows the open ones to every new session, the
+coordinator's included. Threads add an ask when they hand it over and tick it
+when it is done; `on-you.sh list` prints what is open.
+
 **Ship's steps fire on their own.** Threads open PRs with `gh api` and rarely
 invoke `memento:ship`. `hooks/ship-reminder.sh` notices a PR being opened or
 merged and reminds the session of ship's must-dos: a plain summary first, a
@@ -33,8 +40,9 @@ plainly), and a merge only on the user's own word.
 
 **Decisions go on cards.** Project threads can post a tap-to-choose decision
 card. The injected TL;DR rule tells any session that has one to ask the call
-there, and orchestrate's commit gate, challenge's readout and land's
-graduation step say the same. Sessions without the tool ask in text as before.
+there, and orchestrate's goal changes and merge call, challenge's readout and
+land's graduation step say the same. Sessions without the tool ask in text as
+before.
 
 ## What goes in project settings
 
@@ -53,9 +61,10 @@ the loaded build.
   check there for an existing workspace and resume from its PROGRESS.md.
 - One feature per thread. Don't edit another thread's workspace; ask that
   thread through the project chat instead.
-- Never commit without the user's tap or word at the commit gate. Ask gates
-  and other forks on a decision card.
-- Open PRs as drafts; the thread that opened a PR drives it to green.
+- Once a milestone's tests pass and its review row is in, commit it to the
+  thread's branch and open or update a draft PR without asking. Merge only
+  on the user's word. Ask other forks on a decision card.
+- The thread that opened a PR drives it to green.
 - At land, graduate the durable record into the repo, then archive the
   workspace with archive-feature.sh.
 ```
@@ -67,6 +76,8 @@ of each month, reads the last month of sessions, and writes a proposal to the
 shared folder. It doesn't edit the repo or open PRs; a person picks what to
 build. In a private project a routine can't start a fresh session, so create it
 from a project thread and it fires back into that thread each month.
+Keep it monthly: a weekly pulse ran from October to December 2026 and found
+nothing new in five of its last six runs (ADR-0004).
 
 Prompt:
 
@@ -84,8 +95,8 @@ what it invoked.
    where it helped, where sessions worked around it or repeated a procedure no
    skill covers.
 2. Review gates. For each milestone commit: reviews the kit expected
-   (implement's code-and-tests review, orchestrate's challenge, the
-   discussion-to-plan red-team, the decompose-to-issues review gate), reviews
+   (implement's code-and-tests review, and the decompose-to-issues review
+   gate), reviews
    that ran, review-gate refusals, "skipped: <why>" ledger rows, and findings
    acted on vs. dropped. Also read the PROGRESS.md Review ledgers in the shared
    folder. Name any review that never runs.

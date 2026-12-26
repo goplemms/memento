@@ -108,6 +108,13 @@ compaction summarizes away exactly the milestone, last green commit and next
 step a long orchestrate run needs. It reads at most the two newest workspaces
 touched in the last 14 days and emits nothing when there are none.
 
+`hooks/on-you-context.sh` runs on `SessionStart` (`startup|resume|clear|compact`)
+and injects the open items of the pinned "On you" list, kept by `bin/on-you.sh`,
+with a short rule for adding and ticking them. The list belongs to the project,
+not a thread (`/mnt/project-files/memento/on-you.md` in a Claude Project,
+`~/.claude/memento/on-you.md` elsewhere), because a resolved thread drops off
+the user's waiting view while its ask, such as an unmerged PR, is still open.
+
 `hooks/ship-reminder.sh` runs on `PostToolUse` after a successful call that
 opens or merges a pull request, and puts `memento:ship`'s must-do steps in
 context at that moment. Sessions kept opening PRs by hand without invoking
